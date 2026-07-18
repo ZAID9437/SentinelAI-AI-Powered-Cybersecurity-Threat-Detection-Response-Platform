@@ -1,0 +1,257 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #020617;
+  --color-sidebar: #0f172a;
+  --color-card: #1e293b;
+  --color-brand: #3b82f6;
+  --color-cyan: #06b6d4;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-border: #334155;
+  --color-text-secondary: #94a3b8;
+  --color-navy: #172554;
+  
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+:root {
+  background-color: #020617;
+  color: #f8fafc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #020617;
+}
+
+/* Custom Scrollbar for premium dark appearance */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #020617;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3b82f6;
+}
+
+/* Glassmorphism utility card styles */
+.glass-panel {
+  background: rgba(30, 41, 59, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(51, 65, 85, 0.5);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-panel-glow {
+  background: rgba(30, 41, 59, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(6, 182, 212, 0.25);
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.1), inset 0 0 10px rgba(6, 182, 212, 0.05);
+}
+
+.cyber-grid {
+  background-image: 
+    linear-gradient(rgba(59, 130, 246, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 130, 246, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.glow-text-cyan {
+  text-shadow: 0 0 10px rgba(6, 182, 212, 0.6);
+}
+
+.glow-text-brand {
+  text-shadow: 0 0 10px rgba(59, 130, 246, 0.6);
+}
+
+/* Keyframe animations for neon elements */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(6, 182, 212, 0.4);
+  }
+}
+
+.pulse-glow {
+  animation: pulseGlow 4s infinite ease-in-out;
+}
+
+/* Custom Interactive Leaflet Attacks Map Styles */
+.leaflet-container {
+  background: #020617 !important;
+}
+
+/* Leaflet Dark-Mode Zoom Controls */
+.leaflet-bar {
+  border: 1px solid rgba(51, 65, 85, 0.6) !important;
+  box-shadow: none !important;
+}
+.leaflet-bar a {
+  background-color: #0f172a !important;
+  color: #94a3b8 !important;
+  border-bottom: 1px solid rgba(51, 65, 85, 0.6) !important;
+  transition: all 0.2s;
+}
+.leaflet-bar a:first-child {
+  border-top-left-radius: 8px !important;
+  border-top-right-radius: 8px !important;
+}
+.leaflet-bar a:last-child {
+  border-bottom-left-radius: 8px !important;
+  border-bottom-right-radius: 8px !important;
+  border-bottom: none !important;
+}
+.leaflet-bar a:hover {
+  background-color: #1e293b !important;
+  color: #fff !important;
+}
+
+/* Leaflet Attack Polyline Dash Inflow Flowing Animation */
+.leaflet-attack-path {
+  stroke-dasharray: 8 6;
+  animation: attackDashFlow 1.5s linear infinite;
+}
+
+@keyframes attackDashFlow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+/* Continuous Pulsing Marker Hotspots */
+.pulsing-marker-critical {
+  border-radius: 50%;
+  animation: pulseCritical 1.8s infinite ease-out;
+}
+@keyframes pulseCritical {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  }
+  100% {
+    box-shadow: 0 0 0 16px rgba(239, 68, 68, 0);
+  }
+}
+
+.pulsing-marker-high {
+  border-radius: 50%;
+  animation: pulseHigh 1.8s infinite ease-out;
+}
+@keyframes pulseHigh {
+  0% {
+    box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.7);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgba(249, 115, 22, 0);
+  }
+}
+
+.pulsing-marker-medium {
+  border-radius: 50%;
+  animation: pulseMedium 1.8s infinite ease-out;
+}
+@keyframes pulseMedium {
+  0% {
+    box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.7);
+  }
+  100% {
+    box-shadow: 0 0 0 12px rgba(234, 179, 8, 0);
+  }
+}
+
+.pulsing-marker-low {
+  border-radius: 50%;
+  animation: pulseLow 1.8s infinite ease-out;
+}
+@keyframes pulseLow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+  }
+}
+
+.pulsing-target-pulse {
+  border-radius: 50%;
+  animation: pulseTarget 1s infinite alternate ease-in-out;
+}
+@keyframes pulseTarget {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.3);
+    opacity: 1;
+  }
+}
+
+/* ==========================================
+   DYNAMIC THEME & INTERFACE STYLE OVERRIDES
+   ========================================== */
+
+/* 1. Light Mode Theme Override Styles */
+html.theme-light, html.theme-light body {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+html.theme-light .bg-slate-950,
+html.theme-light .bg-slate-950\/60,
+html.theme-light .bg-[#0B0F19],
+html.theme-light .bg-slate-900,
+html.theme-light .bg-slate-900\/40,
+html.theme-light .bg-slate-900\/20 {
+  background-color: #ffffff !important;
+  color: #1e293b !important;
+}
+
+html.theme-light .border-slate-800,
+html.theme-light .border-slate-850,
+html.theme-light .border-slate-900,
+html.theme-light .border-slate-750 {
+  border-color: #e2e8f0 !important;
+}
+
+html.theme-light .text-slate-400,
+html.theme-light .text-slate-500,
+html.theme-light .text-slate-355 {
+  color: #475569 !important;
+}
+
+html.theme-light .text-white,
+html.theme-light .text-slate-200 {
+  color: #0f172a !important;
+}
+
+/* 2. Glassmorphic Mode Theme Override Styles */
+html.theme-glass, html.theme-glass body {
+  background: radial-gradient(circle at top left, #070e1b, #01030a) !important;
+}
+
+html.theme-glass .bg-slate-950\/60,
+html.theme-glass .bg-[#0B0F19] {
+  background: rgba(15, 23, 42, 0.45) !important;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+  border: 1px solid rgba(6, 182, 212, 0.25) !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6) !important;
+}
+

@@ -1,0 +1,73 @@
+1. Database Setup (MySQL)
+Start your local MySQL server (using XAMPP, WampServer, Docker, or native MySQL).
+Open your database management tool (e.g., phpMyAdmin or MySQL Workbench).
+Create a new database named sentinel_ai.
+Import the database schema:
+Select sentinel_ai and import the 
+
+sentinel_ai.sql
+ file located in the root directory.
+This sets up all tables and inserts the initial users/roles.
+
+
+2. Express Backend Setup (Main API - Port 8000)
+This server handles authentication and general API logic.
+
+Open a terminal and navigate to the ./backend directory:
+cmd
+cd backend
+Install npm dependencies (if you haven't done so):
+cmd
+npm install
+Start the Express API server:
+cmd
+node server.js
+This starts the Express server on http://localhost:8000.
+
+
+3. FastAPI Setup (AI & Reports Microservice - Port 8001)
+This server performs the AI URL/Email phishing classification and generates PDFs.
+
+Open a second terminal window and navigate to the ./backend directory:
+cmd
+cd backend
+Activate your Python virtual environment:
+Windows CMD:
+cmd
+venv\Scripts\activate
+Mac/Linux:
+bash
+source venv/bin/activate
+Install the Python dependencies:
+cmd
+pip install -r requirements.txt
+Start the FastAPI microservice on port 8001:
+cmd
+uvicorn app.main:app --reload --port 8001
+Note: When FastAPI starts up, it automatically trains and saves the Scikit-learn AI models if they aren't already present in the ./ai_model/ folder.
+
+
+4. Frontend Setup (React/Vite - Port 3000)
+Open a third terminal window and navigate to the ./frontend directory:
+cmd
+cd frontend
+Install dependencies (if you haven't done so):
+cmd
+npm install
+Run the development server. Depending on whether you want to rename your folder to fix the Windows shell & bug, choose one of these methods:
+Option A: Without renaming your folder (Bypass npm shell wrapper):
+cmd
+node node_modules/vite/bin/vite.js
+Option B: (Recommended) Rename your main folder to remove the & symbol:
+Close VS Code / terminal windows.
+Rename the main directory from SentinelAI – AI-Powered Cybersecurity Threat Detection & Response Platform to something simple like SentinelAI-Platform.
+Reopen the project and run:
+cmd
+npm run dev
+Open your browser and go to http://localhost:3000.
+
+
+
+
+
+
