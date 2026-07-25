@@ -165,6 +165,45 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, [token]);
 
+  // Real-time SSE Listener Hook
+  useEffect(() => {
+    if (!token) return;
+
+    const eventSource = new EventSource(`${API_BASE}/api/realtime/stream?token=${encodeURIComponent(token)}`);
+
+    eventSource.onmessage = (event) => {
+      try {
+        const payload = JSON.parse(event.data);
+        console.log("Realtime event received:", payload);
+        
+        // Dispatch custom global events to trigger instant UI updates without manual reload
+        window.dispatchEvent(new CustomEvent("realtime-event", { detail: payload }));
+        
+        if (payload.type === "new-notification") {
+          window.dispatchEvent(new CustomEvent("new-notification-alert", { detail: payload.data }));
+          // Also dispatch event to reload notification logs
+          window.dispatchEvent(new CustomEvent("notification-refresh"));
+        } else if (payload.type === "task-created" || payload.type === "task-updated") {
+          window.dispatchEvent(new CustomEvent("task-refresh"));
+        } else if (payload.type === "incident-created" || payload.type === "incident-updated") {
+          window.dispatchEvent(new CustomEvent("incident-refresh"));
+        } else if (payload.type === "ticket-created" || payload.type === "ticket-updated") {
+          window.dispatchEvent(new CustomEvent("ticket-refresh"));
+        }
+      } catch (err) {
+        console.error("Error parsing realtime SSE payload:", err);
+      }
+    };
+
+    eventSource.onerror = (err) => {
+      console.warn("SSE connection interrupted. Reconnecting...", err);
+    };
+
+    return () => {
+      eventSource.close();
+    };
+  }, [token]);
+
   const fetchUserProfile = async (authToken: string) => {
     try {
       const response = await fetchWithTimeoutAndRetry(`${API_BASE}/api/auth/me`, {

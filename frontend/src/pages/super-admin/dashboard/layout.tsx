@@ -143,6 +143,18 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           ]
         },
         {
+          label: "Operations Management",
+          id: "operations-management-group",
+          icon: Shield,
+          dropdown: [
+            { label: "Task Dashboard", id: "sa-task-dashboard", permission: "dashboard_view" },
+            { label: "Assign Tasks", id: "sa-assign-tasks", permission: "dashboard_view" },
+            { label: "Work Queue", id: "sa-work-queue", permission: "dashboard_view" },
+            { label: "Escalations", id: "sa-escalations", permission: "dashboard_view" },
+            { label: "Team Performance", id: "sa-team-performance", permission: "dashboard_view" }
+          ]
+        },
+        {
           label: "User Management",
           id: "users-group",
           icon: Users,
@@ -216,6 +228,14 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             { label: "SMTP", id: "smtp-settings", permission: "settings_view" },
             { label: "API Keys", id: "api-keys", permission: "settings_view" },
             { label: "System Settings", id: "sys-config", permission: "settings_view" }
+          ]
+        },
+        {
+          label: "Help & Support Monitor",
+          id: "superadmin-support-group",
+          icon: HelpCircle,
+          dropdown: [
+            { label: "SLA & Telemetry Monitor", id: "superadmin-support-monitor", permission: "dashboard_view font-bold text-purple-300" }
           ]
         },
         {

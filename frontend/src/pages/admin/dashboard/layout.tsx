@@ -7,7 +7,7 @@ import {
   Cpu, Users, Bell, LogOut, Settings as SettingsIcon, User as UserIcon,
   Menu, X, Radio, Terminal, AlertTriangle, ShieldCheck, Check,
   ChevronDown, ChevronRight, ChevronLeft, Search, Shield, HelpCircle, Globe,
-  Moon, Sun, MessageSquare, Database, Activity, Lock, Users2
+  Moon, Sun, MessageSquare, Database, Activity, Lock, Users2, LifeBuoy
 } from "lucide-react";
 
 interface NotificationAlert {
@@ -132,92 +132,86 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   // Menu structure configuration with dynamic permissions based on RBAC role
   const menuStructure = [
-        {
-          label: "Dashboard",
-          id: "dashboard-group",
-          icon: LayoutDashboard,
-          dropdown: [
-            { label: "Dashboard Overview", id: "dashboard", permission: "dashboard_view" },
-            { label: "Executive Summary", id: "executive-dashboard", permission: "executive_dashboard" }
-          ]
-        },
-        {
-          label: "User Management",
-          id: "users-group",
-          icon: Users,
-          dropdown: [
-            { label: "All Users", id: "users", permission: "user_management" },
-            { label: "User Activity", id: "user-activity", permission: "user_management" },
-            { label: "Login History", id: "login-history", permission: "audit_logs" }
-          ]
-        },
-        {
-          label: "Threat Detection",
-          id: "threats-group",
-          icon: ShieldAlert,
-          dropdown: [
-            { label: "URL Scanner", id: "url-scanner", permission: "threat_detection" },
-            { label: "Email Scanner", id: "email-scanner", permission: "threat_detection" },
-            { label: "File Scanner", id: "file-scanner", permission: "threat_detection" },
-            { label: "Live Threat Monitor", id: "live-feed", permission: "live_feed" },
-            { label: "Vulnerability Scanner", id: "vuln-scanner", permission: "threat_detection" },
-            { label: "Scan History", id: "scan-history", permission: "threat_detection" }
-          ]
-        },
-        {
-          label: "Security AI",
-          id: "ai-group",
-          icon: Cpu,
-          dropdown: [
-            { label: "AI Dashboard", id: "ai", permission: "security_ai" },
-            { label: "AI Models", id: "ai-models", permission: "security_ai" },
-            { label: "Explainable AI (XAI)", id: "xai-engine", permission: "xai_engine" },
-            { label: "Threat Prediction", id: "threat-prediction", permission: "security_ai" },
-            { label: "AI Accuracy", id: "ai-accuracy", permission: "security_ai" }
-          ]
-        },
-        {
-          label: "Analytics",
-          id: "analytics-group",
-          icon: BarChart3,
-          dropdown: [
-            { label: "Dashboard Analytics", id: "analytics", permission: "analytics_view" },
-            { label: "Threat Analytics", id: "threat-analytics", permission: "analytics_view" },
-            { label: "User Analytics", id: "user-analytics", permission: "analytics_view" },
-            { label: "Reports Analytics", id: "reports-analytics", permission: "analytics_view" }
-          ]
-        },
-        {
-          label: "Reports",
-          id: "reports-group",
-          icon: FileSpreadsheet,
-          dropdown: [
-            { label: "Threat Reports", id: "reports", permission: "reports_view" },
-            { label: "User Reports", id: "user-reports", permission: "reports_view" },
-            { label: "Audit Reports", id: "audit-reports", permission: "reports_view" }
-          ]
-        },
-        {
-          label: "Notifications",
-          id: "all-notifications",
-          icon: Bell,
-          permission: "notifications_manage"
-        },
-        {
-          label: "Settings",
-          id: "settings-group",
-          icon: SettingsIcon,
-          dropdown: [
-            { label: "General", id: "settings", permission: "settings_view" },
-            { label: "Security", id: "security-settings", permission: "settings_view" }
-          ]
-        },
-        {
-          label: "My Profile",
-          id: "profile",
-          icon: UserIcon
-        }
-      ];
+    {
+      label: "Dashboard",
+      id: "dashboard-group",
+      icon: LayoutDashboard,
+      dropdown: [
+        { label: "Operations Dashboard", id: "dashboard", permission: "dashboard_view" },
+        { label: "Today's Summary", id: "executive-dashboard", permission: "executive_dashboard" },
+        { label: "Assigned Tasks", id: "user-activity", permission: "dashboard_view" }
+      ]
+    },
+    {
+      label: "Operations",
+      id: "operations-group",
+      icon: Users,
+      dropdown: [
+        { label: "User Verification", id: "users", permission: "user_management" },
+        { label: "Account Review", id: "user-activity", permission: "user_management" },
+        { label: "Login Monitoring", id: "login-history", permission: "audit_logs" },
+        { label: "Activity Monitoring", id: "user-activity", permission: "user_management" }
+      ]
+    },
+    {
+      label: "SOC Operations",
+      id: "soc-ops-group",
+      icon: ShieldAlert,
+      dropdown: [
+        { label: "Live Security Queue", id: "live-feed", permission: "live_feed" },
+        { label: "URL Review Queue", id: "url-scanner", permission: "threat_detection" },
+        { label: "Email Review Queue", id: "email-scanner", permission: "threat_detection" },
+        { label: "File Review Queue", id: "file-scanner", permission: "threat_detection" },
+        { label: "Vulnerability Review", id: "vuln-scanner", permission: "threat_detection" }
+      ]
+    },
+    {
+      label: "Incident Center",
+      id: "incident-center-group",
+      icon: AlertTriangle,
+      dropdown: [
+        { label: "Active Incidents", id: "scan-history", permission: "threat_detection" },
+        { label: "Assigned Cases", id: "threat-prediction", permission: "security_ai" },
+        { label: "Investigation", id: "xai-engine", permission: "xai_engine" },
+        { label: "Response Actions", id: "ai-accuracy", permission: "security_ai" },
+        { label: "Threat Intelligence", id: "ai", permission: "security_ai" }
+      ]
+    },
+    {
+      label: "Support Center",
+      id: "support-center-group",
+      icon: LifeBuoy,
+      dropdown: [
+        { label: "Support Dashboard", id: "admin-support-dashboard", permission: "dashboard_view" },
+        { label: "Open Tickets", id: "admin-support-tickets", permission: "dashboard_view" },
+        { label: "Problem Reports", id: "admin-problem-reports", permission: "dashboard_view" },
+        { label: "Knowledge Base", id: "admin-knowledge-base", permission: "dashboard_view" },
+        { label: "FAQ Manager", id: "admin-knowledge-base", permission: "dashboard_view" }
+      ]
+    },
+    {
+      label: "Operations Reports",
+      id: "ops-reports-group",
+      icon: FileSpreadsheet,
+      dropdown: [
+        { label: "Daily Reports", id: "reports", permission: "reports_view" },
+        { label: "Security Reports", id: "user-reports", permission: "reports_view" },
+        { label: "User Reports", id: "audit-reports", permission: "reports_view" },
+        { label: "Export Reports", id: "reports-analytics", permission: "reports_view" }
+      ]
+    },
+    {
+      label: "Notifications",
+      id: "all-notifications",
+      icon: Bell,
+      permission: "notifications_manage"
+    },
+    {
+      label: "My Profile",
+      id: "profile",
+      icon: UserIcon
+    }
+  ];
 
   // Helper to determine dynamic module/tab access
   const hasAccess = (item: any): boolean => {

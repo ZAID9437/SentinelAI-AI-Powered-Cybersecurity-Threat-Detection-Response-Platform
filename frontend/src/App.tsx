@@ -12,7 +12,13 @@ import UserLayout from "./pages/user/dashboard/layout";
 // Import role-based dashboard pages
 import SuperAdminDashboard from "./pages/super-admin/dashboard/page";
 import AdminDashboard from "./pages/admin/dashboard/page";
+import AdminOperationsDashboard from "./pages/admin/dashboard/AdminOperationsDashboard";
+import AdminTodaysSummary from "./pages/admin/dashboard/AdminTodaysSummary";
 import UserDashboard from "./pages/user/dashboard/page";
+import UserGuidePage from "./pages/user/help/UserGuide";
+import FAQsPage from "./pages/user/help/FAQs";
+import ContactSupportPage from "./pages/user/help/ContactSupport";
+import ReportProblemPage from "./pages/user/help/ReportProblem";
 
 function DashboardDispatcher() {
   const { role, user, token, loading } = useAuth();
@@ -49,7 +55,17 @@ export default function App() {
           <Route path="/dashboard" element={<DashboardDispatcher />} />
           <Route path="/super-admin/dashboard" element={<SuperAdminLayout><SuperAdminDashboard /></SuperAdminLayout>} />
           <Route path="/admin/dashboard" element={<AdminLayout><AdminDashboard /></AdminLayout>} />
+          <Route path="/admin/operations-dashboard" element={<AdminLayout><AdminOperationsDashboard /></AdminLayout>} />
+          <Route path="/admin/todays-summary" element={<AdminLayout><AdminTodaysSummary /></AdminLayout>} />
           <Route path="/user/dashboard" element={<UserLayout><UserDashboard /></UserLayout>} />
+          <Route path="/user-guide" element={<UserLayout><UserGuidePage /></UserLayout>} />
+          <Route path="/user/user-guide" element={<UserLayout><UserGuidePage /></UserLayout>} />
+          <Route path="/faqs" element={<UserLayout><FAQsPage /></UserLayout>} />
+          <Route path="/user/faqs" element={<UserLayout><FAQsPage /></UserLayout>} />
+          <Route path="/contact-support" element={<UserLayout><ContactSupportPage /></UserLayout>} />
+          <Route path="/user/contact-support" element={<UserLayout><ContactSupportPage /></UserLayout>} />
+          <Route path="/report-problem" element={<UserLayout><ReportProblemPage /></UserLayout>} />
+          <Route path="/user/report-problem" element={<UserLayout><ReportProblemPage /></UserLayout>} />
         </Routes>
       </AuthProvider>
     </BrowserRouter>

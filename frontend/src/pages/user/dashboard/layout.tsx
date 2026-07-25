@@ -829,11 +829,38 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               </div>
             </div>
 
+            <div className="pt-4 border-t border-slate-800 grid grid-cols-2 gap-2 font-mono text-xs">
+              <button
+                onClick={() => { setShowHelpModal(false); handleTabClick("user-guide"); }}
+                className="p-2.5 rounded-lg bg-cyan-600/20 hover:bg-cyan-600/30 border border-cyan-500/40 text-cyan-400 font-bold text-center transition cursor-pointer"
+              >
+                📖 User Guide
+              </button>
+              <button
+                onClick={() => { setShowHelpModal(false); handleTabClick("faqs"); }}
+                className="p-2.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-400 font-bold text-center transition cursor-pointer"
+              >
+                ❓ FAQs Center
+              </button>
+              <button
+                onClick={() => { setShowHelpModal(false); handleTabClick("contact-support"); }}
+                className="p-2.5 rounded-lg bg-amber-600/20 hover:bg-amber-600/30 border border-amber-500/40 text-amber-400 font-bold text-center transition cursor-pointer"
+              >
+                ✉️ Contact Support
+              </button>
+              <button
+                onClick={() => { setShowHelpModal(false); handleTabClick("report-problem"); }}
+                className="p-2.5 rounded-lg bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 text-rose-400 font-bold text-center transition cursor-pointer"
+              >
+                ⚠️ Report Bug
+              </button>
+            </div>
+
             <button
               onClick={() => setShowHelpModal(false)}
-              className="mt-6 w-full h-10 rounded-lg bg-blue-600 hover:bg-blue-500 font-semibold text-xs text-white transition-colors cursor-pointer"
+              className="mt-4 w-full h-10 rounded-lg bg-slate-800 hover:bg-slate-700 font-semibold text-xs text-slate-300 transition-colors cursor-pointer"
             >
-              Dismiss operator desk
+              Dismiss Operator Desk
             </button>
           </div>
         </div>

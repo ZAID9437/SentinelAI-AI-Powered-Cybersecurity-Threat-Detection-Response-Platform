@@ -17,11 +17,13 @@ import UserActivityPanel from "../../../app/dashboard/user-activity/UserActivity
 import RecentActivityPanel from "../../../app/dashboard/user-activity/RecentActivityPanel";
 import LoginHistoryPanel from "../../../app/dashboard/login-history/LoginHistoryPanel";
 import URLScannerPanel from "../threats/UserUrlScanner";
-import EmailScannerPanel from "../../../app/dashboard/threats/EmailScannerPanel";
+import EmailScannerPanel from "../threats/UserEmailScanner";
 import FileScannerPanel from "../../../app/dashboard/threats/FileScannerPanel";
-import LiveThreatMonitorPanel from "../../../app/dashboard/threats/LiveThreatMonitorPanel";
+import LiveScanStatus from "../threats/LiveScanStatus";
 import ScanHistoryPanel from "../../../app/dashboard/scan-history/ScanHistoryPanel";
-import AIDashboardPanel from "../../../app/dashboard/security-ai/AIDashboardPanel";
+import MyThreatHistory from "../threats/MyThreatHistory";
+import UserExplainableAI from "../threats/ExplainableAI";
+import UserAIDashboard from "../threats/UserAIDashboard";
 import AIModelsPanel from "../../../app/dashboard/security-ai/AIModelsPanel";
 import ExplainableAIPanel from "../../../app/dashboard/security-ai/ExplainableAIPanel";
 import ThreatPredictionPanel from "../../../app/dashboard/security-ai/ThreatPredictionPanel";
@@ -38,6 +40,10 @@ import SecuritySettingsPanel from "../../../app/dashboard/security-settings/Secu
 import SmtpSettingsPanel from "../../../app/dashboard/smtp-settings/SmtpSettingsPanel";
 import ApiKeysPanel from "../../../app/dashboard/api-keys/ApiKeysPanel";
 import SystemSettingsPanel from "../../../app/dashboard/sys-config/SystemSettingsPanel";
+import UserGuidePage from "../help/UserGuide";
+import FAQsPage from "../help/FAQs";
+import ContactSupportPage from "../help/ContactSupport";
+import ReportProblemPage from "../help/ReportProblem";
 
 const tabPermissionMap: Record<string, string> = {
   dashboard: "dashboard_view",
@@ -69,8 +75,9 @@ const tabPermissionMap: Record<string, string> = {
   "roles_teams": "role_management",
   "live-feed": "live_feed",
   "live_feed": "live_feed",
-  "xai-engine": "xai_engine",
-  "xai_engine": "xai_engine",
+  "xai-engine": "security_ai",
+  "xai_engine": "security_ai",
+  "explainable-ai": "security_ai",
   "system-health": "system_health",
   "system_health": "system_health",
   "db-admin": "db_admin",
@@ -96,6 +103,9 @@ const tabPermissionMap: Record<string, string> = {
   "ai-accuracy": "security_ai",
   "ai_accuracy": "security_ai",
   "all-notifications": "notifications_manage",
+  "threat-history": "threat_detection",
+  "threat_history": "threat_detection",
+  "my-threat-history": "threat_detection"
 };
 
 export default function DashboardPage() {
@@ -153,7 +163,7 @@ export default function DashboardPage() {
   const requiredPermission = tabPermissionMap[activeTab];
   const isAuthorized = 
     !requiredPermission || 
-    (isUserRole && (activeTab === "user-activity" || activeTab === "user_activity")) || 
+    (isUserRole && (activeTab === "user-activity" || activeTab === "user_activity" || activeTab === "threat-history" || activeTab === "threat_history" || activeTab === "my-threat-history" || activeTab === "xai-engine" || activeTab === "xai_engine" || activeTab === "explainable-ai")) || 
     hasPermission(requiredPermission);
 
   if (!isAuthorized) {
@@ -180,24 +190,30 @@ export default function DashboardPage() {
     <div className="p-6 max-w-7xl mx-auto space-y-6">
       {activeTab === "dashboard" && <OverviewPanel />}
       {activeTab === "all-notifications" && <NotificationsPanel />}
-      {activeTab === "ai" && <AIDashboardPanel />}
+      {activeTab === "ai" && <UserAIDashboard handleTabClick={setActiveTab} />}
       {(activeTab === "security-settings" || activeTab === "security_settings") && <SecuritySettingsPanel />}
       {activeTab === "profile" && <ProfilePanel />}
       {(activeTab === "url-scanner" || activeTab === "url_scanner") && <URLScannerPanel />}
       {(activeTab === "email-scanner" || activeTab === "email_scanner") && <EmailScannerPanel />}
       {(activeTab === "file-scanner" || activeTab === "file_scanner") && <FileScannerPanel />}
       {(activeTab === "scan-history" || activeTab === "scan_history") && <ScanHistoryPanel />}
+      {(activeTab === "live-scan-status" || activeTab === "live_scan_status") && <LiveScanStatus />}
+      {(activeTab === "threat-history" || activeTab === "threat_history" || activeTab === "my-threat-history") && <MyThreatHistory handleTabClick={setActiveTab} />}
       {(activeTab === "security-recommendations" || activeTab === "security_recommendations") && <SecurityRecommendationsPanel />}
       {(activeTab === "user-security-score" || activeTab === "user_security_score") && <UserSecurityScorePanel />}
-      {(activeTab === "xai-engine" || activeTab === "xai_engine") && <ExplainableAIPanel />}
+      {(activeTab === "xai-engine" || activeTab === "xai_engine" || activeTab === "explainable-ai") && <UserExplainableAI handleTabClick={setActiveTab} />}
       {(activeTab === "threat-prediction" || activeTab === "threat_prediction") && <ThreatPredictionPanel />}
       {(activeTab === "user-scan-reports" || activeTab === "user_scan_reports") && <UserReportsPanel />}
       {(activeTab === "user-threat-reports" || activeTab === "user_threat_reports") && <ThreatReportsPanel />}
       {(activeTab === "user-download-reports" || activeTab === "user_download_reports") && <ExportReportsPanel />}
       {(activeTab === "user-activity" || activeTab === "user_activity") && <RecentActivityPanel />}
+      {(activeTab === "user-guide" || activeTab === "user_guide" || activeTab === "documentation") && <UserGuidePage />}
+      {(activeTab === "faqs" || activeTab === "faq" || activeTab === "frequently-asked-questions") && <FAQsPage />}
+      {(activeTab === "contact-support" || activeTab === "contact_support" || activeTab === "support") && <ContactSupportPage />}
+      {(activeTab === "report-problem" || activeTab === "report_problem" || activeTab === "report-a-problem" || activeTab === "bug-report") && <ReportProblemPage />}
 
       {/* Fallback for other sub-tabs */}
-      {!["dashboard", "scanner", "reports", "analytics", "threat-analytics", "threat_analytics", "threat analytics", "reports-analytics", "reports_analytics", "user-analytics", "user_analytics", "ai", "ai-models", "ai_models", "users", "settings", "security-settings", "security_settings", "smtp-settings", "smtp_settings", "api-keys", "api_keys", "sys-config", "sys_config", "profile", "roles-teams", "roles_teams", "live-feed", "live_feed", "xai-engine", "xai_engine", "system-health", "system_health", "db-admin", "db_admin", "audit-logs", "audit_logs", "executive-dashboard", "executive_dashboard", "vuln-scanner", "vuln_scanner", "user-activity", "user_activity", "login-history", "login_history", "url-scanner", "url_scanner", "email-scanner", "email_scanner", "file-scanner", "file_scanner", "threat-prediction", "threat_prediction", "ai-accuracy", "ai_accuracy", "scan-history", "scan_history", "security-recommendations", "security_recommendations", "user-security-score", "user_security_score"].includes(activeTab) && (
+      {!["dashboard", "scanner", "reports", "analytics", "threat-analytics", "threat_analytics", "threat analytics", "reports-analytics", "reports_analytics", "user-analytics", "user_analytics", "ai", "ai-models", "ai_models", "users", "settings", "security-settings", "security_settings", "smtp-settings", "smtp_settings", "api-keys", "api_keys", "sys-config", "sys_config", "profile", "roles-teams", "roles_teams", "live-feed", "live_feed", "live-scan-status", "live_scan_status", "xai-engine", "xai_engine", "system-health", "system_health", "db-admin", "db_admin", "audit-logs", "audit_logs", "executive-dashboard", "executive_dashboard", "vuln-scanner", "vuln_scanner", "user-activity", "user_activity", "login-history", "login_history", "url-scanner", "url_scanner", "email-scanner", "email_scanner", "file-scanner", "file_scanner", "threat-prediction", "threat_prediction", "ai-accuracy", "ai_accuracy", "scan-history", "scan_history", "threat-history", "threat_history", "my-threat-history", "security-recommendations", "security_recommendations", "user-security-score", "user_security_score", "user-guide", "user_guide", "documentation", "faqs", "faq", "frequently-asked-questions", "contact-support", "contact_support", "support", "report-problem", "report_problem", "report-a-problem", "bug-report"].includes(activeTab) && (
         <div className="p-8 rounded-xl border border-slate-800 bg-[#0F172A] text-center space-y-4 font-mono select-none">
           <Shield className="w-12 h-12 text-cyan-400 mx-auto animate-pulse" />
           <h2 className="text-sm font-bold text-white uppercase tracking-wider">{activeTab.replace(/-|_/g, " ")} Node Active</h2>

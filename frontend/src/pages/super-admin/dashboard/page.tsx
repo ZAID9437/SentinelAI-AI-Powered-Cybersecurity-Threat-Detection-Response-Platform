@@ -38,6 +38,8 @@ import SecuritySettingsPanel from "../../../app/dashboard/security-settings/Secu
 import SmtpSettingsPanel from "../../../app/dashboard/smtp-settings/SmtpSettingsPanel";
 import ApiKeysPanel from "../../../app/dashboard/api-keys/ApiKeysPanel";
 import SystemSettingsPanel from "../../../app/dashboard/sys-config/SystemSettingsPanel";
+import SuperAdminSupportMonitor from "../help/SuperAdminSupportMonitor";
+import SuperAdminOperationsManagement from "./SuperAdminOperationsManagement";
 
 const tabPermissionMap: Record<string, string> = {
   dashboard: "dashboard_view",
@@ -219,10 +221,14 @@ export default function DashboardPage() {
       {(activeTab === "user-activity" || activeTab === "user_activity") && (
         (role === "super_admin" || role === "admin") ? <UserActivityPanel /> : <RecentActivityPanel />
       )}
-      {(activeTab === "login-history" || activeTab === "login_history") && <LoginHistoryPanel />}
+       {(activeTab === "login-history" || activeTab === "login_history") && <LoginHistoryPanel />}
+      {["superadmin-support-monitor", "superadmin-support-group"].includes(activeTab) && <SuperAdminSupportMonitor />}
+      {["sa-task-dashboard", "sa-assign-tasks", "sa-work-queue", "sa-escalations", "sa-team-performance"].includes(activeTab) && (
+        <SuperAdminOperationsManagement activeTab={activeTab} />
+      )}
 
       {/* Fallback for other sub-tabs */}
-      {!["dashboard", "scanner", "reports", "analytics", "threat-analytics", "threat_analytics", "threat analytics", "reports-analytics", "reports_analytics", "user-analytics", "user_analytics", "ai", "ai-models", "ai_models", "users", "settings", "security-settings", "security_settings", "smtp-settings", "smtp_settings", "api-keys", "api_keys", "sys-config", "sys_config", "profile", "roles-teams", "roles_teams", "live-feed", "live_feed", "xai-engine", "xai_engine", "system-health", "system_health", "db-admin", "db_admin", "audit-logs", "audit_logs", "executive-dashboard", "executive_dashboard", "vuln-scanner", "vuln_scanner", "user-activity", "user_activity", "login-history", "login_history", "url-scanner", "url_scanner", "email-scanner", "email_scanner", "file-scanner", "file_scanner", "threat-prediction", "threat_prediction", "ai-accuracy", "ai_accuracy", "scan-history", "scan_history", "security-recommendations", "security_recommendations", "user-security-score", "user_security_score"].includes(activeTab) && (
+      {!["dashboard", "scanner", "reports", "analytics", "threat-analytics", "threat_analytics", "threat analytics", "reports-analytics", "reports_analytics", "user-analytics", "user_analytics", "ai", "ai-models", "ai_models", "users", "settings", "security-settings", "security_settings", "smtp-settings", "smtp_settings", "api-keys", "api_keys", "sys-config", "sys_config", "profile", "roles-teams", "roles_teams", "live-feed", "live_feed", "xai-engine", "xai_engine", "system-health", "system_health", "db-admin", "db_admin", "audit-logs", "audit_logs", "executive-dashboard", "executive_dashboard", "vuln-scanner", "vuln_scanner", "user-activity", "user_activity", "login-history", "login_history", "url-scanner", "url_scanner", "email-scanner", "email_scanner", "file-scanner", "file_scanner", "threat-prediction", "threat_prediction", "ai-accuracy", "ai_accuracy", "scan-history", "scan_history", "security-recommendations", "security_recommendations", "user-security-score", "user_security_score", "superadmin-support-monitor", "superadmin-support-group", "sa-task-dashboard", "sa-assign-tasks", "sa-work-queue", "sa-escalations", "sa-team-performance"].includes(activeTab) && (
         <div className="p-8 rounded-xl border border-slate-800 bg-[#0F172A] text-center space-y-4 font-mono select-none">
           <Shield className="w-12 h-12 text-cyan-400 mx-auto animate-pulse" />
           <h2 className="text-sm font-bold text-white uppercase tracking-wider">{activeTab.replace(/-|_/g, " ")} Node Active</h2>
